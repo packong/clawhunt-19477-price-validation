@@ -40,9 +40,11 @@ describe("product price UI", () => {
   });
 
   it("shows the fresh price returned after a successful update", async () => {
+    // The API returns 59.99 although 60 was typed: the display must
+    // show the returned value, not the locally entered one.
     const onSubmit = vi.fn(async () => ({
       status: 200,
-      body: { id: 1, name: "Widget", list_price: 100, discount_price: 60 },
+      body: { id: 1, name: "Widget", list_price: 100, discount_price: 59.99 },
     }));
     render(<ProductForm initialProduct={initial} onSubmit={onSubmit} />);
     fireEvent.change(screen.getByLabelText("Discount price"), {
@@ -50,7 +52,7 @@ describe("product price UI", () => {
     });
     fireEvent.click(screen.getByText("Save prices"));
     await waitFor(() =>
-      expect(screen.getByTestId("discount-price").textContent).toBe("60.00")
+      expect(screen.getByTestId("discount-price").textContent).toBe("59.99")
     );
   });
 
