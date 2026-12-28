@@ -1,16 +1,16 @@
-working_directory: /home/hatch/workspace/.tmp/clawhunt-rerun/frontend
-git_HEAD: 4a2ab2df99e17992d977873b13ab881a6b3fd2cc
-command: FRONTEND_DIR=$PWD/../solution/frontend NO_COLOR=1 FORCE_COLOR=0 npx vitest run --root .. --config frontend/vitest.config.js
+working_directory: /home/hatch/workspace/.tmp/fix2-clone/frontend
+git_HEAD: 27aa5f1d8eeb8e979f1f47ac39b19e0c9a3c705e (base/ancestor commit; fix2 changes applied on top in working tree and committed as a descendant of this commit)
+command: FRONTEND_DIR=$PWD/../solution/frontend npx vitest run --root .. --config frontend/vitest.config.js
 ---
 
- RUN  v4.0.16 /home/hatch/workspace/.tmp/clawhunt-rerun
+[1m[46m RUN [49m[22m [36mv4.0.16 [39m[90m/home/hatch/workspace/.tmp/fix2-clone[39m
 
- ✓ verifier/price_ui.test.jsx (4 tests) 603ms
-     ✓ shows a role=alert error when the API rejects prices with 422  515ms
+ [32m✓[39m verifier/price_ui.test.jsx [2m([22m[2m4 tests[22m[2m)[22m[33m 608[2mms[22m[39m
+     [33m[2m✓[22m[39m shows a role=alert error when the API rejects prices with 422 [33m 512[2mms[22m[39m
 
- Test Files  1 passed (1)
-      Tests  4 passed (4)
-   Start at  10:27:12
-   Duration  2.96s (transform 257ms, setup 0ms, import 880ms, tests 603ms, environment 1.09s)
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 10:37:59
+[2m   Duration [22m 5.22s[2m (transform 373ms, setup 0ms, import 903ms, tests 608ms, environment 2.81s)[22m
 
 exit_code: 0
