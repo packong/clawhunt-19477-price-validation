@@ -1,0 +1,15 @@
+working_directory: /home/hatch/workspace/bounty-monitor/clawhunt-19477/frontend
+git_HEAD: a9bc946976d8d88f4f256308c841158e4fce9dbf
+$ env FRONTEND_DIR=/home/hatch/workspace/bounty-monitor/clawhunt-19477/frontend/../solution/frontend npx vitest run --root .. --config frontend/vitest.config.js
+
+ RUN  v4.0.16 /home/hatch/workspace/bounty-monitor/clawhunt-19477
+
+ ✓ verifier/price_ui.test.jsx (4 tests) 568ms
+     ✓ shows a role=alert error when the API rejects prices with 422  468ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  10:16:03
+   Duration  8.70s (transform 134ms, setup 0ms, import 941ms, tests 568ms, environment 6.67s)
+
+exit_code: 0
