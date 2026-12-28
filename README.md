@@ -47,8 +47,7 @@ npm run dev
 ```
 
 Vite serves the editor and proxies `/products` to
-`http://127.0.0.1:8000`. A production build is `npm run build` after
-adding a build script, or directly `npx vite build`.
+`http://127.0.0.1:8000`. For a production build, run `npm run build`.
 
 ## Run the verifier
 
