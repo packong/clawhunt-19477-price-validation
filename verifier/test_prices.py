@@ -22,8 +22,10 @@ main = importlib.import_module("main")
 
 @pytest.fixture()
 def client():
-    main._products.clear()
-    main._next_id = 1
+    # Reload the application module so each test starts from the
+    # application's own initial state, without touching any internal
+    # storage variables of the implementation under test.
+    importlib.reload(main)
     return TestClient(main.app)
 
 
