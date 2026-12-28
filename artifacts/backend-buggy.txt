@@ -1,10 +1,11 @@
-working_directory: /home/hatch/workspace/bounty-monitor/clawhunt-19477
-git_HEAD: a9bc946976d8d88f4f256308c841158e4fce9dbf
-$ env BACKEND_DIR=/home/hatch/workspace/bounty-monitor/clawhunt-19477/backend /home/hatch/workspace/.tmp/venv19477/bin/python -m pytest verifier/test_prices.py -v
+working_directory: /home/hatch/workspace/.tmp/clawhunt-rerun
+git_HEAD: 4a2ab2df99e17992d977873b13ab881a6b3fd2cc
+command: BACKEND_DIR=$PWD/backend .venv/bin/python -m pytest verifier/test_prices.py -v
+---
 ============================= test session starts ==============================
-platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/hatch/workspace/.tmp/venv19477/bin/python
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/hatch/workspace/.tmp/clawhunt-rerun/.venv/bin/python
 cachedir: .pytest_cache
-rootdir: /home/hatch/workspace/bounty-monitor/clawhunt-19477
+rootdir: /home/hatch/workspace/.tmp/clawhunt-rerun
 plugins: anyio-4.16.0
 collecting ... collected 5 items
 
@@ -17,7 +18,7 @@ verifier/test_prices.py::test_second_product_isolation FAILED            [100%]
 =================================== FAILURES ===================================
 _______________________ test_reject_discount_above_list ________________________
 
-client = <starlette.testclient.TestClient object at 0x780c126939e0>
+client = <starlette.testclient.TestClient object at 0x7eaa6431f7d0>
 
     def test_reject_discount_above_list(client):
         response = create(client, list_price=100.0, discount_price=120.0)
@@ -28,7 +29,7 @@ E        +  where 201 = <Response [201 Created]>.status_code
 verifier/test_prices.py:43: AssertionError
 _______________________ test_update_returns_fresh_price ________________________
 
-client = <starlette.testclient.TestClient object at 0x780c1163bfb0>
+client = <starlette.testclient.TestClient object at 0x7eaa63203fe0>
 
     def test_update_returns_fresh_price(client):
         created = create(client).json()
@@ -43,7 +44,7 @@ E       assert 80.0 == 60.0
 verifier/test_prices.py:61: AssertionError
 _________________________ test_negative_and_zero_price _________________________
 
-client = <starlette.testclient.TestClient object at 0x780c11684d70>
+client = <starlette.testclient.TestClient object at 0x7eaa63201fa0>
 
     def test_negative_and_zero_price(client):
         # Zero is a legal price (free product); negative prices are not.
@@ -52,12 +53,12 @@ client = <starlette.testclient.TestClient object at 0x780c11684d70>
 >       assert create(client, list_price=-10.0, discount_price=-5.0).status_code == 422
 E       assert 201 == 422
 E        +  where 201 = <Response [201 Created]>.status_code
-E        +    where <Response [201 Created]> = create(<starlette.testclient.TestClient object at 0x780c11684d70>, list_price=-10.0, discount_price=-5.0)
+E        +    where <Response [201 Created]> = create(<starlette.testclient.TestClient object at 0x7eaa63201fa0>, list_price=-10.0, discount_price=-5.0)
 
 verifier/test_prices.py:79: AssertionError
 ________________________ test_second_product_isolation _________________________
 
-client = <starlette.testclient.TestClient object at 0x780c11687c50>
+client = <starlette.testclient.TestClient object at 0x7eaa6325f5f0>
 
     def test_second_product_isolation(client):
         first = create(client, name="First", list_price=100.0, discount_price=80.0).json()
@@ -72,8 +73,8 @@ E         + Second
 
 verifier/test_prices.py:88: AssertionError
 =============================== warnings summary ===============================
-../../.tmp/venv19477/lib/python3.12/site-packages/fastapi/testclient.py:1
-  /home/hatch/workspace/.tmp/venv19477/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/hatch/workspace/.tmp/clawhunt-rerun/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
@@ -82,5 +83,5 @@ FAILED verifier/test_prices.py::test_reject_discount_above_list - assert 201 ...
 FAILED verifier/test_prices.py::test_update_returns_fresh_price - assert 80.0...
 FAILED verifier/test_prices.py::test_negative_and_zero_price - assert 201 == 422
 FAILED verifier/test_prices.py::test_second_product_isolation - AssertionErro...
-==================== 4 failed, 1 passed, 1 warning in 0.81s ====================
+==================== 4 failed, 1 passed, 1 warning in 1.35s ====================
 exit_code: 1

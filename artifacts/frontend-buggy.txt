@@ -1,14 +1,15 @@
-working_directory: /home/hatch/workspace/bounty-monitor/clawhunt-19477/frontend
-git_HEAD: a9bc946976d8d88f4f256308c841158e4fce9dbf
-$ env FRONTEND_DIR=/home/hatch/workspace/bounty-monitor/clawhunt-19477/frontend npx vitest run --root .. --config frontend/vitest.config.js
+working_directory: /home/hatch/workspace/.tmp/clawhunt-rerun/frontend
+git_HEAD: 4a2ab2df99e17992d977873b13ab881a6b3fd2cc
+command: FRONTEND_DIR=$PWD NO_COLOR=1 FORCE_COLOR=0 npx vitest run --root .. --config frontend/vitest.config.js
+---
 
- RUN  v4.0.16 /home/hatch/workspace/bounty-monitor/clawhunt-19477
+ RUN  v4.0.16 /home/hatch/workspace/.tmp/clawhunt-rerun
 
- ❯ verifier/price_ui.test.jsx (4 tests | 3 failed) 2272ms
-     × shows a role=alert error when the API rejects prices with 422 1154ms
-     ✓ disables the submit button while a submission is in flight 23ms
-     × shows the fresh price returned after a successful update 1079ms
-     × formats prices with exactly two decimals 12ms
+ ❯ verifier/price_ui.test.jsx (4 tests | 3 failed) 2228ms
+     × shows a role=alert error when the API rejects prices with 422 1136ms
+     ✓ disables the submit button while a submission is in flight 62ms
+     × shows the fresh price returned after a successful update 1020ms
+     × formats prices with exactly two decimals 9ms
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
 
@@ -187,7 +188,7 @@ Received: "9.9"
 
  Test Files  1 failed (1)
       Tests  3 failed | 1 passed (4)
-   Start at  10:15:58
-   Duration  3.28s (transform 82ms, setup 0ms, import 208ms, tests 2.27s, environment 591ms)
+   Start at  10:27:05
+   Duration  4.15s (transform 123ms, setup 0ms, import 293ms, tests 2.23s, environment 1.14s)
 
 exit_code: 1
