@@ -54,13 +54,13 @@ Vite serves the editor and proxies `/products` to
 Backend, buggy baseline (expected: failures, exit code 1):
 
 ```bash
-BACKEND_DIR=$PWD/backend python3 -m pytest verifier/test_prices.py -v
+BACKEND_DIR=$PWD/backend backend/.venv/bin/python -m pytest verifier/test_prices.py -v
 ```
 
 Backend, reference solution (expected: 5 passed, exit code 0):
 
 ```bash
-BACKEND_DIR=$PWD/solution/backend python3 -m pytest verifier/test_prices.py -v
+BACKEND_DIR=$PWD/solution/backend backend/.venv/bin/python -m pytest verifier/test_prices.py -v
 ```
 
 Frontend, buggy baseline (expected: failures, exit code 1), run from
