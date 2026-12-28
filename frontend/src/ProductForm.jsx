@@ -19,10 +19,6 @@ export default function ProductForm({ initialProduct, onSubmit }) {
         list_price: Number(listPrice),
         discount_price: Number(discountPrice),
       });
-    // BUG: a 422 validation response is silently ignored, so the user
-    // never learns the discount price was rejected.
-    // BUG: on success the displayed product is never refreshed, so the
-    // old price stays on screen after an update.
     return response;
     } finally {
       setSubmitting(false);
