@@ -1,8 +1,22 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 
 from models import ProductIn, ProductOut, ProductUpdate
 
 app = FastAPI(title="Product Price Service")
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request: Request, exc: RequestValidationError):
+    # Return a sanitised 422 body: the default error payload echoes the
+    # offending input, which is not JSON-serialisable when the input is
+    # NaN/Infinity and would otherwise turn the 422 into a 500.
+    detail = [
+        {"loc": list(error["loc"]), "msg": error["msg"], "type": error["type"]}
+        for error in exc.errors()
+    ]
+    return JSONResponse(status_code=422, content={"detail": detail})
 
 # Each product is stored as its own dict copy, so products never share
 # mutable state with each other.

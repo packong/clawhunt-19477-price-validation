@@ -1,3 +1,4 @@
+import math
 from typing import Optional
 
 from pydantic import BaseModel, field_validator, model_validator
@@ -8,9 +9,18 @@ class ProductIn(BaseModel):
     list_price: float
     discount_price: float
 
+    @field_validator("name")
+    @classmethod
+    def name_must_not_be_empty(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("name must not be empty")
+        return value
+
     @field_validator("list_price", "discount_price")
     @classmethod
-    def price_must_not_be_negative(cls, value: float) -> float:
+    def price_must_be_finite_and_not_negative(cls, value: float) -> float:
+        if not math.isfinite(value):
+            raise ValueError("price must be a finite number")
         if value < 0:
             raise ValueError("price must not be negative")
         return value
