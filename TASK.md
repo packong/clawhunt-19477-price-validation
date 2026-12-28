@@ -23,6 +23,9 @@ field names.
   must return `422` because the discount price exceeds the list price.
 - A price of exactly `0` is legal (free product). Negative prices are
   illegal and must return `422`.
+- Prices must be finite numbers: `NaN` and `Infinity` (including
+  `-Infinity`) are illegal and must return `422`. The product `name`
+  must be non-empty (a blank or whitespace-only name returns `422`).
 
 ## Acceptance criteria
 
@@ -50,7 +53,10 @@ field names.
    the fresh price returned by the API; prices are always displayed
    with exactly two decimals (9.9 shows as 9.90, 5 shows as 5.00);
    the submit button is disabled while a submission is in flight so a
-   double submit cannot happen.
+   double submit cannot happen. Keep the existing form labels
+   ("List price" / "Discount price"), the `data-testid="list-price"`
+   and `data-testid="discount-price"` hooks, and the `ProductForm`
+   props contract (`initialProduct` / `onSubmit`) unchanged.
 
 ## Verification
 
